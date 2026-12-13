@@ -113,7 +113,7 @@ export default function StatusPage() {
                 {service.bars.map((state, idx) => (
                   <span
                     key={idx}
-                    className={`h-6 rounded-[2px] ${
+                    className={`h-6 rounded-xs ${
                       state === "ok" ? "bg-success/85" : "bg-warning/85"
                     }`}
                   />
