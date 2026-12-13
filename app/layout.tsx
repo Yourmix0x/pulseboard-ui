@@ -17,8 +17,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pulseboard UI",
-  description: "Pulseboard UI application",
+  title: {
+    default: "Pulseboard | Operational Telemetry & Team Pulse",
+    template: "%s | Pulseboard",
+  },
+  description:
+    "Monitor service health, track latency budgets, and coordinate engineering pulses in one calm workspace.",
+  applicationName: "Pulseboard",
+  openGraph: {
+    title: "Pulseboard — Operational Telemetry & Team Pulse",
+    description:
+      "Monitor service health, track latency budgets, and coordinate engineering pulses in one calm workspace.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Pulseboard — Operational Telemetry & Team Pulse",
+    description:
+      "Monitor service health, track latency budgets, and coordinate engineering pulses in one calm workspace.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
