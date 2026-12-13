@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Activity } from "lucide-react";
 
 export function PublicFooter() {
@@ -19,25 +20,25 @@ export function PublicFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
-          <a
-            href="#features"
+          <Link
+            href="/#features"
             className="transition-colors hover:text-foreground"
           >
             Features
-          </a>
-          <a
-            href="#workspace"
+          </Link>
+          <Link
+            href="/dashboard"
             className="transition-colors hover:text-foreground"
           >
-            Workspace
-          </a>
-          <a href="#cta" className="transition-colors hover:text-foreground">
-            Early Access
-          </a>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 font-medium text-foreground">
+            Dashboard
+          </Link>
+          <Link
+            href="/status"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-muted/50"
+          >
             <span className="size-1.5 rounded-full bg-success" />
             All systems operational
-          </span>
+          </Link>
         </div>
       </div>
     </footer>

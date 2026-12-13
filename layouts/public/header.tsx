@@ -6,9 +6,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Workspace", href: "#workspace" },
-  { label: "Get Access", href: "#cta" },
+  { label: "Features", href: "/#features" },
+  { label: "Workspace", href: "/#workspace" },
+  { label: "Status", href: "/status" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 export function PublicHeader() {
@@ -30,13 +31,13 @@ export function PublicHeader() {
 
         <nav className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -45,12 +46,16 @@ export function PublicHeader() {
             variant="ghost"
             size="sm"
             nativeButton={false}
-            render={<a href="#workspace" />}
+            render={<Link href="/status" />}
           >
-            Live Preview
+            System Status
           </Button>
-          <Button size="sm" nativeButton={false} render={<a href="#cta" />}>
-            Request Access
+          <Button
+            size="sm"
+            nativeButton={false}
+            render={<Link href="/dashboard" />}
+          >
+            Live Demo
             <ArrowUpRight className="size-3.5" />
           </Button>
         </div>
@@ -69,14 +74,14 @@ export function PublicHeader() {
         <div className="border-t border-border bg-background px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               <Button
@@ -84,17 +89,19 @@ export function PublicHeader() {
                 size="sm"
                 nativeButton={false}
                 render={
-                  <a href="#workspace" onClick={() => setMobileOpen(false)} />
+                  <Link href="/status" onClick={() => setMobileOpen(false)} />
                 }
               >
-                Live Preview
+                System Status
               </Button>
               <Button
                 size="sm"
                 nativeButton={false}
-                render={<a href="#cta" onClick={() => setMobileOpen(false)} />}
+                render={
+                  <Link href="/dashboard" onClick={() => setMobileOpen(false)} />
+                }
               >
-                Request Access
+                Live Demo
               </Button>
             </div>
           </nav>
