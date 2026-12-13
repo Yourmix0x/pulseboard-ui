@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulseboard UI
+
+A modern operational telemetry, system status, and team pulse UI showcase built with **Next.js 16**, **Tailwind CSS v4**, **shadcn/ui** (`@base-ui/react`), **Framer Motion**, and **Lenis** smooth scrolling.
+
+## Routes
+
+- **`/`** — Landing page with hero, interactive workspace preview (`Overview`, `Services`, `Incidents`), metrics strip, capabilities grid, and early-access CTA.
+- **`/dashboard`** — Interactive operations overview with time-range switching (`1h` / `24h` / `7d`), service health filtering, and a live team pulse feed (no auth required).
+- **`/status`** — Public system status page with 30-day uptime bars and recent incident updates.
+
+## Tech Stack
+
+- **Framework:** Next.js 16.5 (App Router + Turbopack)
+- **UI & Styling:** React 19, Tailwind CSS v4, `@base-ui/react`, `lucide-react`
+- **Motion & Scroll:** `framer-motion`, `lenis`
+- **Feedback:** `sonner` toasts, `canvas-confetti`
+
+## Project Structure
+
+```text
+app/
+├── (public)/
+│   ├── layout.tsx        # Wraps public routes in PublicLayout
+│   ├── page.tsx          # Landing page (/)
+│   └── status/page.tsx   # Public status page (/status)
+├── (dashboard)/
+│   ├── layout.tsx        # Wraps dashboard routes in DashboardLayout
+│   └── dashboard/page.tsx
+├── globals.css           # Theme tokens, @theme inline, base styles
+└── layout.tsx            # Root layout with Geist fonts & Providers
+components/
+├── landing/              # Hero, metrics strip, features, CTA
+└── ui/                   # Reusable UI primitives
+layouts/
+├── public/               # Public header, footer, shell
+└── dashboard/            # Dashboard sidebar, navbar, shell
+providers/
+├── index.tsx             # MotionConfig, ScrollProvider, Toaster
+└── scroll-provider.tsx   # Lenis smooth-scroll provider
+hooks/
+├── use-confetti.ts
+└── use-mobile.ts
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `bun dev` — Start development server
+- `bun run build` — Build production bundle
+- `bun run start` — Start production server
+- `bun run lint` — Run ESLint
